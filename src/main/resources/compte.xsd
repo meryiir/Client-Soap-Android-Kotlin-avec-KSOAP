@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/soap/"
+           xmlns:tns="http://example.com/soap/"
+           elementFormDefault="qualified">
+
+    <!-- Type TypeCompte -->
+    <xs:complexType name="typeCompte">
+        <xs:sequence>
+            <xs:element name="id" type="xs:int"/>
+            <xs:element name="code" type="xs:string"/>
+            <xs:element name="libelle" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Requête getListeComptes -->
+    <xs:element name="getListeComptesRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getListeComptesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="comptes" type="tns:compte" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Requête getCompteByCode -->
+    <xs:element name="getCompteByCodeRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="code" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getCompteByCodeResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="compte" type="tns:compte" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Type Compte pour la liste -->
+    <xs:complexType name="compte">
+        <xs:sequence>
+            <xs:element name="id" type="xs:int"/>
+            <xs:element name="code" type="xs:string"/>
+            <xs:element name="solde" type="xs:double"/>
+            <xs:element name="typeCompte" type="tns:typeCompte"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
+

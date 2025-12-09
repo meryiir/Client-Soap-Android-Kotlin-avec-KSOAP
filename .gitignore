@@ -1,0 +1,42 @@
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.gradle/
+build/
+local.properties
+.DS_Store
+
+# Gradle
+.gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Android
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+release/
+
+# Maven
+target/
+.mvn/
+mvnw
+mvnw.cmd
+
+# VS Code
+.vscode/
+
+# Other
+*.log
+*.swp
+*.swo
+*~
